@@ -168,6 +168,15 @@ section{padding:4.5rem 0}
 .embed-note{font-family:var(--label);font-size:.8rem;color:var(--muted);margin:1rem 0 5rem}
 
 
+/* Passcode lock */
+.lockbox{border:1px dashed color-mix(in srgb,var(--pink) 50%,transparent);border-radius:14px;padding:1.75rem;background:color-mix(in srgb,var(--card) 85%,transparent);margin-bottom:5rem}
+.lock-msg{margin:0 0 1rem;color:var(--muted)}
+.lock-msg::before{content:"🔒 "}
+.lock-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.lock-input{flex:1 1 14rem;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.lock-input:focus{outline:2px solid var(--pink);outline-offset:2px}
+.lock-err{font-family:var(--label);font-size:.8rem;color:#C2185B;margin:.75rem 0 0;min-height:1em}
+
 /* Recipes */
 .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
 .filter{font-family:var(--label);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s}
@@ -308,43 +317,17 @@ footer span::before{content:"© ";color:var(--pink)}
   <section aria-labelledby="proj-h">
     <div class="wrap">
       <h2 id="proj-h" data-kicker="Portfolio">Things I've made</h2>
-      <div class="duo">
-        <div class="panel play">
-          <h3>Connect 4 AI</h3>
-          <p>Play Connect 4 against an AI that searches ahead with minimax, alpha-beta pruning, and iterative deepening. Pick a difficulty and watch its live analysis: how far it looked ahead, how many positions it checked, and who it thinks is winning.</p>
-          <div class="cta-row">
-            <a class="btn pink" href="#play">Play it here</a>
-            <!-- <a class="btn" href="https://connect4-7a9u.onrender.com" target="_blank" rel="noopener">Open full screen</a> -->
+      <div class="lockbox" data-lock="projects">
+        <form class="lock-form">
+          <p class="lock-msg">Projects are private. Enter the passcode to see them.</p>
+          <div class="lock-row">
+            <input type="password" class="lock-input" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password" required>
+            <button class="btn pink" type="submit">Unlock</button>
           </div>
-        </div>
-        <div class="panel">
-          <h3>Route Engine</h3>
-          <p>A route finder on a real road map of southeast Michigan, about 360,000 intersections. Pick two points and compare five search algorithms, with every intersection each one checked drawn on the map.</p>
-          <div class="cta-row">
-            <a class="btn pink" href="https://route-engine-ukcj.onrender.com" target="_blank" rel="noopener">Try it live</a>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Matching Funds</h3>
-          <p>1st place, UCSD Hackathon. A web app that streamlines funding requests between student organizations and sponsors.</p>
-          <div class="cta-row">
-            <a class="btn pink" href="https://devpost.com/software/matching-funds" target="_blank" rel="noopener">See it on Devpost</a>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Game Application Backend</h3>
-          <p>A Georgia Tech team project: a game backend in Java with Spring Boot and Maven, containerized with Docker to standardize builds and deployment.</p>
-        </div>
+          <p class="lock-err" role="alert" aria-live="polite"></p>
+        </form>
+        <script type="text/plain" class="lock-data" data-for="projects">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</script>
       </div>
-      <h3 class="shipped-h" id="shipped">Shipped log</h3>
-      <p class="shipped-sub">A running list of things I've put out into the world, newest first.</p>
-      <!-- Newest first. To add an entry, copy an <li> to the top. -->
-      <ul class="ship">
-        <li><time datetime="2026">2026</time><p><strong><a href="https://github.com/maryamkusman/AI-Receptionist">FullChair</a>.</strong> AI receptionist for salons: a Claude agent that books, reschedules, and takes deposits over SMS, voice, and Instagram.</p></li>
-        <li><time datetime="2023">2023</time><p><strong>CarsXE API docs.</strong> Rebuilt the API documentation web app from Nuxt.js to Next.js.</p></li>
-        <li><time datetime="2023">2023</time><p><strong>CarsXE cloud functions in TypeScript.</strong> Migrated the API's cloud functions from JavaScript to TypeScript.</p></li>
-        <li><time datetime="2022">2022</time><p><strong>Battery metrics dashboards.</strong> InfluxDB on AWS plus Grafana dashboards for Inventus Power engineers.</p></li>
-      </ul>
     </div>
   </section>
 
@@ -391,10 +374,17 @@ footer span::before{content:"© ";color:var(--pink)}
   <div class="wrap" style="padding-top:3.5rem">
     <h2 data-kicker="The game">Beat my Connect 4 AI</h2>
     <p class="sub">It looks ahead with minimax and alpha-beta pruning. Choose easy, medium, or hard, and keep an eye on the analysis panel to see what it's thinking.</p>
-    <div class="embed">
-      <iframe src="https://connect4-7a9u.onrender.com" title="Connect 4 against an AI" loading="lazy"></iframe>
-    </div>
-    <p class="embed-note">If the board is blank, give it about 30 seconds while the server wakes up. You can also <a href="https://connect4-7a9u.onrender.com" target="_blank" rel="noopener">open the game full screen</a>.</p>
+    <div class="lockbox" data-lock="play">
+        <form class="lock-form">
+          <p class="lock-msg">The game is private. Enter the passcode to play.</p>
+          <div class="lock-row">
+            <input type="password" class="lock-input" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password" required>
+            <button class="btn pink" type="submit">Unlock</button>
+          </div>
+          <p class="lock-err" role="alert" aria-live="polite"></p>
+        </form>
+        <script type="text/plain" class="lock-data" data-for="play">LPEMfra5c7FOLL4NomI2NU8T4cikdVRTnXhXMEC36ORt5A+lDbFfz01WE35nUbG6hmCPMDl1n7ko1ARl4WC+sdlsDJDrJdDB95QJiOrEuqVzMVdfFZBVIK92BLatpkaYI4TPqnN4qxHMeQqZWJXuUF+v5w2n9RglQ/fyrcvvLp9ntwF/8wIjuhqBOAGYxlg2V9xekjbaEW3Mx6H3jvIa54lnCkXMNGq5rYquQ+DkwiyY9shbQ1DJn1Vuie6ozm7rwww5Ecfy3dT2Ep1ySxCwfRYvBU8vHb2Qx+mKzQwVHAgSg2YRHtI+A3xXJt7HR/bTZSKNqBVVKCfnJZvGiUpaN6FKGkFkpJlqf71cPfxrh6QI/wQjtNJj2pNhBGvMBbg+lTfQkjtiqzyN9A5+sH48kY0PUFUH5U337uirPaoemTP0L3bw2slazeOWJR3j+7+nDBaHa2tu2jApBZ65yhn3xLNUXJrDDTh3uB9h5zIyPfkAR6U2QUiPJj5xXOMv/tTomZplERkRQeSqzlXbuyoQoeUdiVszzUMR59gx1xIqvfA=</script>
+      </div>
   </div>
 </div>
 
@@ -439,6 +429,34 @@ footer span::before{content:"© ";color:var(--pink)}
   document.querySelectorAll('.sticker').forEach(function(s){
     s.addEventListener('click',function(){b.textContent=s.dataset.say;b.classList.add('show');clearTimeout(t);t=setTimeout(function(){b.classList.remove('show');},3500);});
   });
+})();
+
+/* ---------- Passcode lock ---------- */
+(function(){
+  var KEY='site-passcode';
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function decrypt(pass,data){
+    var buf=b64(data.trim()),salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
+      .then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);})
+      .then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:iv},k,ct);})
+      .then(function(pt){return new TextDecoder().decode(pt);});
+  }
+  function unlockAll(pass){
+    var boxes=[].slice.call(document.querySelectorAll('.lockbox'));
+    return Promise.all(boxes.map(function(b){return decrypt(pass,b.querySelector('.lock-data').textContent);}))
+      .then(function(htmls){boxes.forEach(function(b,i){b.outerHTML=htmls[i];});try{sessionStorage.setItem(KEY,pass);}catch(e){}});
+  }
+  document.querySelectorAll('.lock-form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.lock-err'),btn=f.querySelector('button');
+      err.textContent='';btn.disabled=true;
+      unlockAll(f.querySelector('.lock-input').value.trim()).catch(function(){err.textContent='That passcode didn\'t work.';btn.disabled=false;});
+    });
+  });
+  var saved;try{saved=sessionStorage.getItem(KEY);}catch(e){}
+  if(saved)unlockAll(saved).catch(function(){try{sessionStorage.removeItem(KEY);}catch(e){}});
 })();
 
 /* ---------- Recipes ---------- */

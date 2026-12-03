@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Encrypts the passcode-protected parts of index.html.
 //
-//   node tools/lock.mjs lock     private/<name>.html  ->  encrypted blob in index.html
-//   node tools/lock.mjs unlock   encrypted blob in index.html  ->  private/<name>.html
+//   node tools/lock.mjs lock     private/<file>  ->  encrypted blob in index.html
+//   node tools/lock.mjs unlock   encrypted blob in index.html  ->  private/<file>
+//
+// Each <script class="lock-data" data-for="<file>"> in index.html holds one private file:
+//   play.html   the Connect 4 game embed
+//   links.json  real URLs for project links marked data-link="<name>"
 //
 // The passcode comes from the LOCK_PASSCODE env var, or is asked for.
 // private/ is gitignored: never commit it (the repo is public).
@@ -19,7 +23,7 @@ const ITERATIONS = 600000;
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const indexPath = join(root, 'index.html');
 const privDir = join(root, 'private');
-const BLOB_RE = /(<script type="text\/plain" class="lock-data" data-for="([\w-]+)">)([^<]*)(<\/script>)/g;
+const BLOB_RE = /(<script type="text\/plain" class="lock-data" data-for="([\w.-]+)">)([^<]*)(<\/script>)/g;
 
 async function key(pass, salt) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
@@ -61,7 +65,7 @@ if (!blobs.length) { console.error('No lock-data blocks found in index.html.'); 
 
 if (cmd === 'lock') {
   for (const m of blobs) {
-    const src = join(privDir, m[2] + '.html');
+    const src = join(privDir, m[2]);
     if (!existsSync(src)) { console.error(`Missing ${src} (run unlock first?)`); process.exit(1); }
     const blob = await encrypt(pass, readFileSync(src, 'utf8'));
     html = html.replace(m[0], m[1] + blob + m[4]);
@@ -72,8 +76,8 @@ if (cmd === 'lock') {
   mkdirSync(privDir, { recursive: true });
   for (const m of blobs) {
     try {
-      writeFileSync(join(privDir, m[2] + '.html'), await decrypt(pass, m[3]));
-      console.log(`unlocked ${m[2]} -> private/${m[2]}.html`);
+      writeFileSync(join(privDir, m[2]), await decrypt(pass, m[3]));
+      console.log(`unlocked private/${m[2]}`);
     } catch {
       console.error(`Wrong passcode for ${m[2]}.`); process.exit(1);
     }
